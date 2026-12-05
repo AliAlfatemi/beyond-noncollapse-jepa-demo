@@ -1,4 +1,4 @@
-/* PSBL-JEPA demo.
+/* Beyond Non-Collapse in Physical JEPAs: demo.
    full mode   : onnxruntime-web runs the frozen encoders in the browser; linear and kNN read-outs follow the paper's
                  frozen-evaluation protocol for the epoch-30, seed-0 checkpoints.
    static mode : no model artifacts are shipped; results for the 12 clips were precomputed offline with the same code.
