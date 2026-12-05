@@ -32,12 +32,12 @@
    "sha256": "27dd83cd264db06aa4cd32093c2e758e35e908af849b03e9f47af3b5b4f2a771"
   },
   "README.md": {
-   "bytes": 3060,
-   "sha256": "5e2892717462826fbaed088d57fd1a4c4f22adb75832a41b8ce1c76029862288"
+   "bytes": 3201,
+   "sha256": "72b26296fedee7b897e49df314880ac19465119509db3d348863e36eb09f7e64"
   },
   "app.js": {
-   "bytes": 41818,
-   "sha256": "6c36d9088123803cc501ef9793787f8799d3843836483f82de68ea895ad008f0"
+   "bytes": 41836,
+   "sha256": "c6c7d1aec86d674856123e023ff22fdb9c0a95a38db7d47710c5001b5bc31659"
   },
   "assets/clips/SELECTION_MANIFEST.json": {
    "bytes": 4239,
@@ -268,8 +268,8 @@
    "sha256": "0a8859377c98334844e7c1952bebe9f72984cbd11ecdda5cf31849d0cd9c9062"
   },
   "index.html": {
-   "bytes": 10918,
-   "sha256": "f2093be2fca5064cd8cc82377bc1223f52d4782602dddc38552829a8d8bada6a"
+   "bytes": 11138,
+   "sha256": "68c28d028d4bb1ad9086e367c062f77c692b1b48c2a381868e9713ba36b8c0ea"
   },
   "style.css": {
    "bytes": 12077,

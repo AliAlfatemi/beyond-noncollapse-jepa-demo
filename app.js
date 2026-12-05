@@ -515,7 +515,7 @@ function drawTable() {
 function modeText() {
   $("#lede").innerHTML = FULL
     ? `Self-supervised JEPA encoders trained on The Well <code>active_matter</code> simulations, running <strong>live in your browser</strong>. Pick a held-out validation clip and a frozen encoder estimates the activity α and alignment ζ of the physics, with no server involved.`
-    : `Self-supervised JEPA encoders trained on The Well <code>active_matter</code> simulations. Explore held-out validation clips, what frozen encoders predict for them, and the paper's aggregate findings.`;
+    : `Self-supervised JEPA encoders trained on The Well <code>active_matter</code> simulations. Explore held-out validation clips, what frozen encoders predict for them, and the aggregate findings of the course-phase study.`;
   $("#live-lede").textContent = FULL
     ? "Each clip is four context frames (11 physical channels, 224×224) from a validation trajectory. The encoder maps it to a 128-number embedding; a single linear layer and, optionally, a k-nearest-neighbour lookup over the training set turn that embedding into α and ζ, using the same frozen-evaluation protocol as the paper, with the epoch-30 seed-0 checkpoint shown for interactive illustration."
     : "Each clip is four context frames (11 physical channels, 224×224) from a validation trajectory. Predictions were precomputed offline from the epoch-30 seed-0 checkpoint with the same frozen-evaluation protocol as the paper; this public version ships no model weights or training data.";

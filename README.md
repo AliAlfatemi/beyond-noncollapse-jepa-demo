@@ -16,9 +16,10 @@ the physical parameters (α, ζ) poorly.
   tables.
 - **Excluded:** model weights, training-split features or labels, probe parameters, an inference runtime and
   test-split samples.
-- **Which results:** the aggregate numbers are the course-phase three-seed study (seeds 0–2, epoch 30). The source
-  of each value is in the `source` fields of `assets/results.json`. The manuscript reports a separate, later
-  five-seed study, and its numbers are not shown here.
+- **Which results:** all aggregate numbers come from the course-phase study. They are three seeds (0–2) at
+  epochs 8, 16 and 30 on validation, plus that study's one-time test evaluation of the epoch-30 checkpoints
+  (aggregates only). The source of each value is in the `source` fields of `assets/results.json`. The manuscript
+  reports a separate, later five-seed validation study, and its numbers are not shown here.
 - **Release mode:** `assets/MANIFEST.json` records it (`public-static`) and the SHA-256 of every shipped file.
 
 ## Reading the numbers
