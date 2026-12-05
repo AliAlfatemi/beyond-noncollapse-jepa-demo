@@ -17,15 +17,13 @@ The validation clips, thumbnails and embedding maps are derived from **The Well*
 The encoder architecture is the provided convolutional JEPA of Qu et al. (2026), *Representation Learning for
 Spatiotemporal Physical Systems*.
 
-## Third-party software (private full demo only)
+## Third-party software
 
-- onnxruntime-web 1.20.1: MIT License, © Microsoft Corporation (`vendor/LICENSE-onnxruntime`)
-- coi-serviceworker 0.1.7: MIT License (`vendor/LICENSE-coi-serviceworker`)
+None. The page uses no external scripts, fonts or analytics.
 
 ## Release status
 
-This is a course project (Deep Learning, NYU, Fall 2026) under evaluation. **No license is granted** for the
-project's own code, trained model weights, derived features or other artifacts, pending course and intellectual
-property clearance.
+Companion page for a manuscript in preparation; the work began as a course project (Deep Learning, NYU, Fall 2026).
+**No license is granted** for the project's own code, trained model weights, derived features or other artifacts.
 
-The public static demo ships no model weights or training-derived artifacts.
+This page ships no model weights or training-derived artifacts.

@@ -3,50 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Beyond Non-Collapse in Physical JEPAs: Demo</title>
-  <meta name="description" content="Frozen JEPA encoders on The Well active_matter validation clips: non-collapse is not the same as identifying the physics.">
+  <title>Beyond Non-Collapse in Shared-Encoder JEPAs</title>
+  <meta name="description" content="Companion page: scale symmetry in shared-encoder JEPAs, an audited record of anti-collapse criteria, and VICReg-Phys on The Well active_matter (validation data only).">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="config.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
-  <p class="private-banner" id="private-banner" hidden></p>
   <div class="wrap">
-    <p class="eyebrow">Deep Learning · NYU · Fall 2026</p>
-    <h1>Beyond Non-Collapse in Physical JEPAs</h1>
-    <p class="lede" id="lede"></p>
+    <p class="eyebrow">Interactive companion · validation data only</p>
+    <h1>Beyond Non-Collapse: Scale Symmetry, Predictive Sufficiency, and Physical Identifiability in Shared-Encoder JEPAs</h1>
+    <p class="lede">A JEPA that does not collapse is not automatically useful. We show why some anti-collapse criteria
+      cannot work in a shared-encoder JEPA, report an audited record of the criteria we tried on The Well
+      <code>active_matter</code>, and test a complementary objective, VICReg-Phys.</p>
     <p class="authors">Ali Alfatemi<sup>*</sup> · Yuanhong Wu<sup>*</sup> · Nikoloz Khmaladze<sup>*</sup>
-      <span class="muted">· *equal contribution</span></p>
+      <span class="muted">· *equal contribution · manuscript in preparation</span></p>
     <div class="pills">
-      <span class="pill" id="pill-runtime">Loading…</span>
-      <span class="pill">2.86 M parameters</span>
-      <span class="pill">validation data only</span>
+      <span class="pill">5 seeds per method</span>
+      <span class="pill">validation split only</span>
+      <span class="pill">precomputed results · no model weights</span>
     </div>
   </div>
 </header>
 
 <main class="wrap" id="main">
-  <div class="notice" id="mode-notice" hidden></div>
-  <noscript><p class="notice">This demo needs JavaScript. The results table below in the paper summarises the findings.</p></noscript>
+  <noscript><p class="notice">The charts and the clip explorer need JavaScript. The text summarizes every result.</p></noscript>
 
-  <!-- ===================================================== LIVE DEMO -->
-  <section id="live" aria-labelledby="live-title">
-    <h2 id="live-title">1 · Run the encoder</h2>
-    <p class="section-lede" id="live-lede"></p>
-    <p class="badge" id="badge">Private live demo: validation clips · epoch 30 · seed 0</p>
+  <div class="tldr" aria-label="Summary">
+    <div class="callout"><strong>Theory</strong><p>The encoder can be rescaled exactly by any factor <span class="eq">c</span>. The prediction loss
+      then scales by <span class="eq">c²</span>, while auxiliary heads and angular terms do not change. A regularizer of
+      that kind cannot stop the embedding from shrinking to a constant.</p></div>
+    <div class="callout"><strong>Record</strong><p>Five criteria we proposed (PSBL, PGRF, NPMR, CIG, PDR) each failed a
+      gate that was locked before it was scored. On full data, VICReg had the lowest error on both probes among the
+      criteria in that comparison.</p></div>
+    <div class="callout"><strong>VICReg-Phys</strong><p>VICReg plus a head that predicts a label-free physical
+      descriptor of the future lowered mean error by 9% (linear) and 12% (kNN) over 5 seeds. It failed one of its
+      eight locked criteria, so it is promising but unconfirmed.</p></div>
+  </div>
+
+  <!-- ===================================================== 1 SCALE SYMMETRY -->
+  <section id="symmetry" aria-labelledby="sym-title">
+    <h2 id="sym-title">1 · Why non-collapse is fragile: an exact scale symmetry</h2>
+    <p class="section-lede">In a shared-encoder JEPA one encoder <span class="eq">f</span> embeds both the context and
+      the future, and the predictor <span class="eq">g</span> maps one embedding to the other. For the convolutional JEPA
+      used here we construct a reparametrization <span class="eq">T<sub>c</sub></span> with
+      <span class="eq">f′ = c f</span> and <span class="eq">g′∘f′ = c g∘f</span>, with auxiliary heads unchanged. It holds
+      exactly in real arithmetic. A double-precision test on the real architecture reproduces it to about 10⁻¹⁵.</p>
+    <div class="sym-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>Shrink the representation</h3></div>
+        <label class="slider-row small" for="c-slider">scale <span class="eq">c</span>
+          <input type="range" id="c-slider" min="0" max="100" value="100" aria-describedby="c-help">
+          <output id="c-out" for="c-slider">1.00</output></label>
+        <canvas class="cloud" id="cloud" role="img" aria-label="Schematic embedding cloud that shrinks with c"></canvas>
+        <p class="schematic" id="c-help">Schematic. The points are a fixed illustrative cloud, not model embeddings.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>What each term sees along T<sub>c</sub></h3></div>
+        <div class="bars" id="sym-bars"></div>
+        <p class="small prose" style="margin-top:14px">The <strong>prediction loss</strong> falls as
+          <span class="eq">c²</span>, so on its own it pulls every representation towards zero. A
+          <strong>scale-invariant</strong> term, such as an auxiliary regression head or an angular band, has the same
+          value at every <span class="eq">c</span> and cannot push back. A <strong>variance hinge</strong> like
+          VICReg's grows as the scale shrinks, but it is soft near zero. With independent Gaussian target noise and no
+          parameter decay, every stationary point of the population objective with an invariant regularizer has a
+          constant encoder.</p>
+        <p class="schematic">Bar lengths come from the functional forms (c², constant, mean max(0, 1 − c·s) with an
+          illustrative s = 1.5). They are not measured losses.</p>
+      </div>
+    </div>
+    <div class="callouts">
+      <div class="callout"><h3>Four separate properties</h3><p>Non-collapse, predictive sufficiency, probe-level
+        usefulness and physical identifiability are different. Standardized frozen probes are invariant, in the
+        population, to the transformations that change collapse statistics.</p></div>
+      <div class="callout"><h3>When prediction identifies physics</h3><p>When the predictive law is itself an
+        admissible statistic, every admissible predictively sufficient statistic determines the generating parameters
+        if and only if they are a function of that law.</p></div>
+      <div class="callout"><h3>Stabilizers matter</h3><p>The implemented terms differ from their ideal forms. A
+        stabilized spectral cap does not increase under shrinking, variance hinges are soft near zero scale, and a
+        norm floor does not bound the variance.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 2 RECORD -->
+  <section id="record" aria-labelledby="rec-title">
+    <h2 id="rec-title">2 · An audited record of anti-collapse criteria</h2>
+    <p class="section-lede">Frozen-encoder MSE on training-z-scored (α, ζ), averaged over the two targets; lower is
+      better. Five seeds per method, validation-selected checkpoint (minimum linear MSE over epochs 6, 10, 20 and 30).
+      Each dot is one seed; the bar is the mean. Predicting the training mean gives <span id="pm"></span>.</p>
+    <div class="two" id="record-charts"></div>
+    <details class="data-table"><summary>Show the table (mean ± standard deviation over 5 seeds)</summary><div id="record-table"></div></details>
+    <p class="note" style="margin-top:16px">Five seeds allow a smallest paired sign-flip p-value of 0.0625, so no
+      difference on this page is claimed as statistically significant.</p>
+    <h3 style="margin:24px 0 8px">Every criterion as a test</h3>
+    <p class="prose small" style="margin-top:0">“Stage reached” is the last internally locked stage. Every threshold was
+      fixed, with a timestamp, before its candidate was scored. There was no external preregistration.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Criteria and outcomes"><table id="criteria-table"></table></div>
+  </section>
+
+  <!-- ===================================================== 3 VICREG-PHYS -->
+  <section id="vicregphys" aria-labelledby="vp-title">
+    <h2 id="vp-title">3 · VICReg-Phys: stabilization and physical information as complementary objectives</h2>
+    <p class="section-lede">VICReg keeps the scale up. A small GELU head predicts a standardized, label-free
+      38-dimensional descriptor of the <em>future</em> window from the context embedding. Its gradient on the encoder
+      is capped at a tenth of VICReg's. A control uses the same head with targets shuffled across trajectories. All
+      three arms were trained together with five seeds on full data.</p>
+    <div class="two" id="vp-charts"></div>
+    <details class="data-table"><summary>Show per-seed values</summary><div id="vp-table"></div></details>
+    <div class="verdict" id="vp-verdict"></div>
+    <h3 style="margin:24px 0 8px">Locked gate (G1–G8, fixed before the full-data run)</h3>
+    <p class="prose small" style="margin-top:0">Details are as recorded by the analysis script. For G1, G2, G4, G5 and G7 the
+      second number is the locked threshold derived from VICReg (for example 0.95 × VICReg's mean), not VICReg's own
+      value. For G8 it is the shuffled control's mean.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Locked gate"><table id="gate-table"></table></div>
+    <div class="callouts">
+      <div class="callout"><h3>Why it is still unconfirmed</h3><p>One seed was worse on the linear probe (G3). The
+        method was designed after the earlier validation results had been seen. It has not been tested on held-out
+        data or a second dataset.</p></div>
+      <div class="callout"><h3>Why the target matters</h3><p>With shuffled targets the same head and gradient budget
+        did no better than VICReg. VICReg-Phys V2 beat that control on every seed on both probes.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4 CLIPS -->
+  <section id="live" aria-labelledby="live-title" hidden>
+    <h2 id="live-title">4 · Explore validation clips</h2>
+    <p class="section-lede">Each clip is four context frames (11 physical channels, 224×224) from a validation
+      trajectory. For each clip, the seed-0 encoders of the matched experiment (VICReg and VICReg-Phys V2, each at its
+      validation-selected checkpoint) were read out offline. They used a linear head refit with the
+      validation-selected settings and distance-weighted kNN over training features. Nothing runs in your browser.</p>
+    <p class="badge" id="badge">Precomputed · seed 0 · validation-selected checkpoints</p>
 
     <div class="live-grid">
       <div class="panel">
         <div class="panel-head">
           <h3 id="clip-heading">Choose a clip</h3>
-          <label class="small check"><input type="checkbox" id="reveal"> Reveal labels before running</label>
+          <label class="small check"><input type="checkbox" id="reveal"> Show true values</label>
         </div>
         <div class="clip-grid" id="clip-grid" role="group" aria-labelledby="clip-heading"></div>
-        <p class="small muted" id="clip-note">Labels stay hidden until a prediction has been made for that clip.</p>
+        <p class="small muted">True values stay hidden until you reveal the predictions for that clip.</p>
       </div>
 
       <div class="panel">
@@ -57,24 +155,14 @@
         <div class="frames" id="frames"></div>
         <div class="colorbar" id="colorbar" aria-live="off"></div>
         <div class="controls">
-          <div class="seg" role="group" aria-label="Encoders to run">
-            <button type="button" class="seg-btn" data-model="both" aria-pressed="true">Both</button>
-            <button type="button" class="seg-btn" data-model="psbl" aria-pressed="false">PSBL</button>
-            <button type="button" class="seg-btn" data-model="vicreg" aria-pressed="false">VICReg</button>
-          </div>
-          <label class="small check"><input type="checkbox" id="knn-toggle"> Include kNN read-out <span class="muted" id="knn-size">(+3.3 MB per encoder)</span></label>
-          <div class="run-row">
-            <button type="button" class="run" id="run-btn" disabled>Run encoder</button>
-            <button type="button" class="cancel" id="cancel-btn" hidden>Cancel</button>
-          </div>
+          <button type="button" class="run" id="run-btn" disabled>Reveal predictions</button>
         </div>
         <p class="small muted status" id="status" role="status" aria-live="polite">Loading…</p>
       </div>
     </div>
 
-    <p class="small muted units-note">Live values and absolute errors are shown in raw physical-parameter units. The
-      paper reports MSE on training-z-scored labels. Twelve clips cannot estimate aggregate
-      performance; see section 3 for that.</p>
+    <p class="small muted units-note">Predictions and absolute errors are in raw physical units. The paper reports MSE
+      on training-z-scored labels. Twelve clips cannot estimate performance; sections 2 and 3 do that.</p>
     <div class="results-grid" id="results" aria-live="polite"></div>
 
     <div class="panel map-panel">
@@ -85,9 +173,9 @@
           <span><i class="dot-traj" aria-hidden="true"></i>same trajectory</span>
         </div>
       </div>
-      <p class="small muted">First two principal components (PC1, PC2) of each encoder's standardized validation
-        embeddings, coloured by the true value. Hover or tap a point to inspect it; the table below lists the same
-        information for keyboard and screen-reader users.</p>
+      <p class="small muted">The first two principal components of each encoder's standardized validation embeddings
+        (1,776 windows), coloured by the true value. Hover or tap a point to inspect it; the table below lists the same
+        information.</p>
       <div class="map-controls">
         <div class="seg" role="group" aria-label="Colour points by">
           <button type="button" class="seg-btn color-btn" data-color="alpha" aria-pressed="true">Colour by α</button>
@@ -98,80 +186,47 @@
       <div class="maps">
         <figure class="map" data-model="vicreg"><figcaption><span class="swatch s-vicreg" aria-hidden="true"></span>VICReg <span class="muted small" data-ev="vicreg"></span></figcaption>
           <canvas role="img" aria-label="VICReg validation embedding map"></canvas><p class="small muted map-summary" data-summary="vicreg"></p></figure>
-        <figure class="map" data-model="psbl"><figcaption><span class="swatch s-psbl" aria-hidden="true"></span>PSBL (ours) <span class="muted small" data-ev="psbl"></span></figcaption>
-          <canvas role="img" aria-label="PSBL validation embedding map"></canvas><p class="small muted map-summary" data-summary="psbl"></p></figure>
+        <figure class="map" data-model="vicreg_phys"><figcaption><span class="swatch s-vicreg_phys" aria-hidden="true"></span>VICReg-Phys V2 <span class="muted small" data-ev="vicreg_phys"></span></figcaption>
+          <canvas role="img" aria-label="VICReg-Phys V2 validation embedding map"></canvas><p class="small muted map-summary" data-summary="vicreg_phys"></p></figure>
       </div>
       <details class="data-table"><summary>Show map data as a table (trajectory centroids)</summary><div id="map-table"></div></details>
       <div class="tooltip" id="tooltip" hidden></div>
     </div>
   </section>
 
-  <!-- ===================================================== DYNAMICS -->
-  <section id="dynamics" aria-labelledby="dyn-title">
-    <h2 id="dyn-title">2 · Non-collapse is not one number</h2>
-    <p class="section-lede">Validation diagnostics during the 30-epoch runs (line: mean of 3 seeds; band: min–max).
-      VICReg keeps a larger scale but its effective rank falls steadily; PSBL settles at a lower, stable rank while
-      its embedding distances align with a fixed, cross-fitted estimate of the predicted future.</p>
-    <div class="legend small"><span><span class="swatch s-vicreg" aria-hidden="true"></span>VICReg</span><span><span class="swatch s-psbl" aria-hidden="true"></span>PSBL</span></div>
-    <div class="charts" id="charts"></div>
-  </section>
-
-  <!-- ===================================================== RESULTS -->
-  <section id="results-section" aria-labelledby="res-title">
-    <h2 id="res-title">3 · What the probes say</h2>
-    <p class="section-lede">Frozen-encoder MSE on training-z-scored (α, ζ), mean ± std over 3 seeds; lower is better.
-      Predicting the training mean scores <span id="pm"></span> on validation. The test split was evaluated once, on the
-      epoch-30 checkpoints.</p>
-    <p class="note">These examples use one checkpoint for illustration. The tables report offline three-seed
-      aggregates and are not calculated from the displayed clips. All numbers on this page are from the course-phase
-      study (three seeds, including its one-time test evaluation). The manuscript reports a separate, later five-seed
-      validation study whose numbers are not shown here.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Results table"><table id="res-table"><caption class="sr-only">Frozen-encoder MSE by split, epoch and encoder</caption></table></div>
-    <div class="callouts">
-      <div class="callout"><h3>Held-out test</h3><p id="ci-text"></p></div>
-      <div class="callout"><h3>Stability vs. best checkpoint</h3>
-        <p>PSBL is more stable over the fixed 30-epoch schedule and varies less across seeds. VICReg reaches the
-          stronger early validation checkpoint (epoch 8), stays stronger under validation-selected kNN, and degrades as
-          its effective rank falls.</p></div>
-      <div class="callout"><h3>A fixed baseline (validation only)</h3>
-        <p>On validation, a non-learned DCT descriptor outperforms every learned representation evaluated here. It was
-          never evaluated on test. Numerical non-collapse, effective rank, nuisance rejection and useful neighbourhoods
-          are different properties.</p></div>
-    </div>
-  </section>
-
-  <section id="method" aria-labelledby="method-title">
-    <h2 id="method-title">4 · How it works</h2>
-    <p>A JEPA can minimise its prediction loss with a constant encoder, so it needs an anti-collapse term.
-      <strong>PSBL</strong> (Predictive-Sufficient Bi-Lipschitz) asks pairwise embedding distances to stay inside a
-      band around a reference distance: a cross-fitted ridge estimate of how different two samples' <em>predicted
-      futures</em> are, computed once from raw training data without labels. The lower edge penalizes pairwise
-      collapse whenever the fixed reference separates the samples; the upper edge penalizes variation not supported by
-      the fixed predictive reference. In our controlled benchmark this recovered the true factors while ignoring
-      nuisance; on <code>active_matter</code> it trains stably but does not clearly separate from VICReg on the
-      held-out test split. The subspace criteria PGRF and NPMR were rejected diagnostic candidates, and empirical
-      SIGReg statements in the paper apply only to the repository SIGReg implementation.</p>
-    <p id="how-demo"></p>
+  <!-- ===================================================== 5 PROTOCOL -->
+  <section id="protocol" aria-labelledby="prot-title">
+    <h2 id="prot-title">5 · Protocol and limitations</h2>
+    <ul class="prose">
+      <li><strong>Data.</strong> The Well <code>active_matter</code>: 175 training and 24 validation trajectories of 81
+        frames, every overlapping four-frame context and future (12,950 and 1,776 windows). The targets are the
+        activity α and alignment ζ.</li>
+      <li><strong>Training.</strong> The provided convolutional encoder (2.06 M parameters) and predictor (0.80 M),
+        30 epochs at batch 256 with AdamW, identical for every criterion.</li>
+      <li><strong>Evaluation.</strong> Frozen encoders, a linear probe and distance-weighted kNN on standardized
+        features. All numbers are validation numbers. The test split was not used.</li>
+      <li><strong>Limits.</strong> The study covers one dataset and one architecture, with five seeds per method. Paired
+        differences use exact sign-flip tests; with five pairs the smallest attainable p is 0.0625.</li>
+    </ul>
   </section>
 
   <section id="attribution" aria-labelledby="attr-title">
-    <h2 id="attr-title">Data, attribution and release status</h2>
+    <h2 id="attr-title">Data, attribution and status</h2>
     <ul class="small">
       <li><strong>Data:</strong> The Well, <code>active_matter</code> (Ohana et al., 2024; Polymathic AI),
         <a href="https://huggingface.co/datasets/polymathic-ai/active_matter">dataset card</a>, licensed
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modifications: cropped/processed into
-        context windows and quantized to 8 bits per channel for browser delivery. Validation split only.</li>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Validation windows are quantized to 8 bits
+        per channel for the browser.</li>
       <li><strong>Baseline JEPA:</strong> Qu et al. (2026), <em>Representation Learning for Spatiotemporal Physical Systems</em>.</li>
-      <li><strong>Release status:</strong> course project, under evaluation. No license is granted for the project's own
-        code, model weights or derived artifacts.</li>
-      <li id="third-party"></li>
+      <li><strong>Status:</strong> manuscript in preparation; the work began as a course project (Deep Learning, NYU,
+        Fall 2026). No license is granted for the project's own code, model weights or derived artifacts.</li>
+      <li><strong>Third-party code:</strong> none. No analytics, fonts or other third-party requests.</li>
     </ul>
   </section>
 </main>
 
 <footer class="wrap footer small muted">
   <p id="version-line"></p>
-  <p id="footer-precision"></p>
 </footer>
 
 <script src="app.js" type="module"></script>

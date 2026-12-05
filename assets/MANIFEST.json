@@ -1,25 +1,10 @@
 {
  "release_mode": "public-static",
- "demo_version": "53009af",
- "built_utc": "2026-11-25 00:44 UTC",
- "models": {
-  "vicreg": {
-   "checkpoint": "full_vicreg_s0/ConvEncoder_29.pth",
-   "epoch": 30,
-   "seed": 0
-  },
-  "psbl": {
-   "checkpoint": "full_psbl_s0/ConvEncoder_29.pth",
-   "epoch": 30,
-   "seed": 0
-  }
- },
- "paper_results": "three seeds (0, 1, 2); see assets/results.json 'source' fields",
- "data_split_shipped": "validation only (12 clips) - no test-split example or test-derived per-sample record is shipped",
- "test_derived_aggregates": "assets/results.json contains the paper's published test-split aggregates (mean, std over 3 seeds) only",
- "clip_preprocessing": "4-frame context windows, 11 channels, 224x224, per-channel uint8 quantization; see assets/clips/SELECTION_MANIFEST.json",
- "export_code_commit": "private repository fb1b6b3 (scripts/export_demo.py)",
- "onnxruntime_web": null,
+ "built_utc": "2026-12-05 22:15 UTC",
+ "models": {},
+ "paper_results": "assets/results.json, generated from results/final/derived/*.csv of the research repository",
+ "data_split_shipped": "validation only (12 clips and validation embedding maps); no test-split data or aggregates",
+ "export_code": "scripts/export_demo.py --skip_onnx, slurm/fordham_demo_export_v2.sbatch, scripts/build_demo_assets.py",
  "ships_model_weights": false,
  "ships_train_derived_artifacts": false,
  "files": {
@@ -28,16 +13,16 @@
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "NOTICE.md": {
-   "bytes": 1474,
-   "sha256": "27dd83cd264db06aa4cd32093c2e758e35e908af849b03e9f47af3b5b4f2a771"
+   "bytes": 1315,
+   "sha256": "bd5ec9432862d06ef9e7b9dc9692a7184d541d194760f7f8f6bbefd5f3242ee5"
   },
   "README.md": {
-   "bytes": 3201,
-   "sha256": "72b26296fedee7b897e49df314880ac19465119509db3d348863e36eb09f7e64"
+   "bytes": 3463,
+   "sha256": "ac4e1e4f39f3d8c6a2282dafc3ef6245d9fe826ec109465572b3b160849ef0a8"
   },
   "app.js": {
-   "bytes": 41836,
-   "sha256": "c6c7d1aec86d674856123e023ff22fdb9c0a95a38db7d47710c5001b5bc31659"
+   "bytes": 28893,
+   "sha256": "730e1f48eac1a813c57c3d66177a851ebb047cb509230003b78238e0f55f9c7f"
   },
   "assets/clips/SELECTION_MANIFEST.json": {
    "bytes": 4239,
@@ -92,8 +77,8 @@
    "sha256": "9814bf14e873f71caec2660e6004eb4e2c988aa5a594aefe03ae8c7b8ac91ff9"
   },
   "assets/clips/clips.json": {
-   "bytes": 9215,
-   "sha256": "bdfcad4c56e9c9a1c0e27df1416cd5a48a41e14d32fdb8e56cdafbb701977516"
+   "bytes": 7557,
+   "sha256": "722b97af3e3d4dc69107cbf1e928114162e8ba6fb97b51dfab1c911c0a8e1842"
   },
   "assets/clips/frames.json": {
    "bytes": 707,
@@ -243,37 +228,21 @@
    "bytes": 12195,
    "sha256": "ea70fea3579418017d34ef1c7c4c66a7cb9405d15a4088129ea3888f05f96ed7"
   },
-  "assets/precomputed.json": {
-   "bytes": 4318,
-   "sha256": "6032d684acdf41e817c2423ddf64b9971b6ed56d0e84429bf8fc7e01cd7c8e30"
-  },
-  "assets/psbl/val_map.json": {
-   "bytes": 113417,
-   "sha256": "298648ee2f4090aeff47da93d20d8595b36f092314f890d39a40fcc706f8e2fb"
-  },
   "assets/results.json": {
-   "bytes": 11825,
-   "sha256": "269ff332b38773908cb0e1a788c89fe797b0d4302a3387b2366813f8ad7b96cf"
-  },
-  "assets/vicreg/val_map.json": {
-   "bytes": 113235,
-   "sha256": "65b613a35f6010a3910a8feda3ab1280430aa20bfad860cbbfbfb6aed8c5df44"
-  },
-  "config.js": {
-   "bytes": 96,
-   "sha256": "6fc661fe3c0a238de6b4c6d4032e7f21311664bd8d4718c284cb21e38dc669fa"
+   "bytes": 13542,
+   "sha256": "2c3d4d1bf2b780dec27dba995e50592e3fac9d0fe958f26e9ab8b84ea2909b14"
   },
   "favicon.svg": {
    "bytes": 287,
    "sha256": "0a8859377c98334844e7c1952bebe9f72984cbd11ecdda5cf31849d0cd9c9062"
   },
   "index.html": {
-   "bytes": 11138,
-   "sha256": "68c28d028d4bb1ad9086e367c062f77c692b1b48c2a381868e9713ba36b8c0ea"
+   "bytes": 16161,
+   "sha256": "f93f0129dfa814213511a04b767d59d8324680fb3866fc2c05acef2504e23a76"
   },
   "style.css": {
-   "bytes": 12077,
-   "sha256": "2447317a42f0ca6cfda1ea13e92ff0ce7786e5c196252e3417f6f32c19848a88"
+   "bytes": 15286,
+   "sha256": "11164463057a419e31daaf3a04b929f9ff0e62a18ffa5b911665beb83482127d"
   }
  }
 }
