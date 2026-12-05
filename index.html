@@ -33,9 +33,10 @@
   <noscript><p class="notice">The charts and the clip explorer need JavaScript. The text summarizes every result.</p></noscript>
 
   <div class="tldr" aria-label="Summary">
-    <div class="callout"><strong>Theory</strong><p>The encoder can be rescaled exactly by any factor <span class="eq">c</span>. The prediction loss
-      then scales by <span class="eq">c²</span>, while auxiliary heads and angular terms do not change. A regularizer of
-      that kind cannot stop the embedding from shrinking to a constant.</p></div>
+    <div class="callout"><strong>Theory</strong><p>For every <span class="eq">c</span> &gt; 0 the encoder can be rescaled
+      exactly by <span class="eq">c</span>. The prediction loss then scales by <span class="eq">c²</span>, while auxiliary
+      heads and angular terms do not change. With such a scale-invariant regularizer, independent Gaussian target noise
+      and no parameter decay, every stationary point of the population objective has a constant encoder.</p></div>
     <div class="callout"><strong>Record</strong><p>Five criteria we proposed (PSBL, PGRF, NPMR, CIG, PDR) each failed a
       gate that was locked before it was scored. On full data, VICReg had the lowest error on both probes among the
       criteria in that comparison.</p></div>
@@ -51,15 +52,20 @@
       the future, and the predictor <span class="eq">g</span> maps one embedding to the other. For the convolutional JEPA
       used here we construct a reparametrization <span class="eq">T<sub>c</sub></span> with
       <span class="eq">f′ = c f</span> and <span class="eq">g′∘f′ = c g∘f</span>, with auxiliary heads unchanged. It holds
-      exactly in real arithmetic. A double-precision test on the real architecture reproduces it to about 10⁻¹⁵.</p>
+      exactly in real arithmetic for every c &gt; 0. A double-precision test on the real architecture reproduces it to about
+      10⁻¹⁵. Collapse corresponds to the limit c → 0: along the orbit the infimum of the objective is approached but not
+      attained.</p>
     <div class="sym-grid">
       <div class="panel">
         <div class="panel-head"><h3>Shrink the representation</h3></div>
         <label class="slider-row small" for="c-slider">scale <span class="eq">c</span>
-          <input type="range" id="c-slider" min="0" max="100" value="100" aria-describedby="c-help">
+          <input type="range" id="c-slider" min="1" max="100" value="100" aria-describedby="c-help">
           <output id="c-out" for="c-slider">1.00</output></label>
         <canvas class="cloud" id="cloud" role="img" aria-label="Schematic embedding cloud that shrinks with c"></canvas>
-        <p class="schematic" id="c-help">Schematic. The points are a fixed illustrative cloud, not model embeddings.</p>
+        <p class="schematic" id="c-help">Schematic. The points are a fixed illustrative cloud, not model embeddings. The
+          slider covers 0.01 ≤ c ≤ 1. <span class="eq">T<sub>c</sub></span> is an exact symmetry for every c &gt; 0;
+          c = 0 is not part of the family. The constant encoder is the limit c → 0, which the orbit approaches but never
+          reaches.</p>
       </div>
       <div class="panel">
         <div class="panel-head"><h3>What each term sees along T<sub>c</sub></h3></div>
@@ -67,13 +73,36 @@
         <p class="small prose" style="margin-top:14px">The <strong>prediction loss</strong> falls as
           <span class="eq">c²</span>, so on its own it pulls every representation towards zero. A
           <strong>scale-invariant</strong> term, such as an auxiliary regression head or an angular band, has the same
-          value at every <span class="eq">c</span> and cannot push back. A <strong>variance hinge</strong> like
-          VICReg's grows as the scale shrinks, but it is soft near zero. With independent Gaussian target noise and no
-          parameter decay, every stationary point of the population objective with an invariant regularizer has a
-          constant encoder.</p>
-        <p class="schematic">Bar lengths come from the functional forms (c², constant, mean max(0, 1 − c·s) with an
-          illustrative s = 1.5). They are not measured losses.</p>
+          value at every <span class="eq">c</span> &gt; 0 and cannot push back. A <strong>variance hinge</strong> like
+          VICReg's grows as the scale shrinks, but it is soft near zero.</p>
+        <p class="schematic">Bar lengths come from the functional forms (c², constant, and the implemented hinge relu(1 − √(c²v + 10⁻⁴)) with an
+          illustrative v = 2.25). They are not measured losses.</p>
       </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-bottom:6px">Precise statement (manuscript Theorem 1 and Corollary 1)</h3>
+      <ul class="prose small" style="margin:0">
+        <li><strong>Setting.</strong> The shared-encoder JEPA as implemented: no stop-gradient and no EMA target. The
+          population objective is <span class="eq">L = c<sub>sim</sub> L<sub>pred</sub> + λ R</span> with
+          <span class="eq">c<sub>sim</sub></span> &gt; 0, finite second moments and <strong>no parameter decay</strong>.</li>
+        <li><strong>Exact symmetry, c &gt; 0.</strong> <span class="eq">f′ = c f</span>, <span class="eq">g′∘f′ = c g∘f</span>
+          and auxiliary heads unchanged, so <span class="eq">L<sub>pred</sub>(T<sub>c</sub>θ) = c² L<sub>pred</sub>(θ)</span>
+          for every input and noise distribution.</li>
+        <li><strong>Invariant regularizer</strong> <span class="eq">R(T<sub>c</sub>θ) = R(θ)</span>, for example an auxiliary
+          loss. (a) Every stationary point has <span class="eq">L<sub>pred</sub></span> = 0. (b) The infimum over
+          <span class="eq">c</span> &gt; 0 is <span class="eq">λR(θ)</span>; if <span class="eq">L<sub>pred</sub>(θ)</span> &gt; 0
+          it is approached only as <strong>c → 0</strong> and is <strong>not attained</strong> on the orbit. c = 0 is a
+          limit, not a member of the symmetry.</li>
+        <li><strong>Independent target noise.</strong> (c) If the target noise is Gaussian with non-degenerate covariance
+          and independent of the inputs and the context noise, and <span class="eq">f</span> is continuous, then every
+          stationary point in (a) has a <strong>constant encoder</strong>.</li>
+        <li><strong>Regularizers that do not increase under shrinking</strong> <span class="eq">R(T<sub>c</sub>θ) ≤ R(θ)</span>
+          for c ∈ (0, 1). Under the assumptions of (c), with λ ≥ 0, no non-constant encoder is a local minimizer. This
+          covers the implemented stabilized spectral cap.</li>
+        <li><strong>Scope.</strong> These are statements about the population objective. They say nothing about the
+          mini-batch AdamW training run, which used decoupled weight decay 0.05, and they do not describe stop-gradient or
+          EMA variants such as I-JEPA or V-JEPA.</li>
+      </ul>
     </div>
     <div class="callouts">
       <div class="callout"><h3>Four separate properties</h3><p>Non-collapse, predictive sufficiency, probe-level
@@ -81,7 +110,8 @@
         population, to the transformations that change collapse statistics.</p></div>
       <div class="callout"><h3>When prediction identifies physics</h3><p>When the predictive law is itself an
         admissible statistic, every admissible predictively sufficient statistic determines the generating parameters
-        if and only if they are a function of that law.</p></div>
+        if and only if they are a function of that law (up to null sets). The “if” direction needs no admissibility
+        condition.</p></div>
       <div class="callout"><h3>Stabilizers matter</h3><p>The implemented terms differ from their ideal forms. A
         stabilized spectral cap does not increase under shrinking, variance hinges are soft near zero scale, and a
         norm floor does not bound the variance.</p></div>
@@ -229,6 +259,6 @@
   <p id="version-line"></p>
 </footer>
 
-<script src="app.js?v=b7b488252e" type="module"></script>
+<script src="app.js?v=d035610097" type="module"></script>
 </body>
 </html>

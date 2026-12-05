@@ -67,9 +67,9 @@ function drawSymmetry(c) {
     ctx.fillStyle = css("--vicreg");
     for (const p of CLOUD) { ctx.beginPath(); ctx.arc(cx + p[0] * R * c, cy - p[1] * R * c, 3.2, 0, 2 * Math.PI); ctx.fill(); }
     ctx.fillStyle = css("--muted"); ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(c < 0.05 ? "constant encoder (collapse)" : `representation × ${c.toFixed(2)}`, 10, H - 10);
+    ctx.fillText(c <= 0.05 ? `c = ${c.toFixed(2)}: approaching the constant encoder (limit c → 0, not attained)` : `exact symmetry: representation × ${c.toFixed(2)}`, 10, H - 10);
   }
-  const s = 1.5, hinge = Math.max(0, 1 - c * s);
+  const v = 2.25, hinge = Math.max(0, 1 - Math.sqrt(c * c * v + 1e-4));   // implemented VICReg hinge, illustrative variance v
   const items = [
     ["Prediction loss (∝ c²)", c * c, 1, "var(--text-2)"],
     ["Invariant term (aux head, angular band)", 0.6, 1, "var(--vicreg_phys)"],
