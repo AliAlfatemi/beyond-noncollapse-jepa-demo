@@ -1,6 +1,6 @@
 {
  "release_mode": "public-static",
- "built_utc": "2026-12-05 22:16 UTC",
+ "built_utc": "2026-12-05 22:17 UTC",
  "models": {},
  "paper_results": "assets/results.json, generated from results/final/derived/*.csv of the research repository",
  "data_split_shipped": "validation only (12 clips and validation embedding maps); no test-split data or aggregates",
@@ -21,8 +21,8 @@
    "sha256": "ac4e1e4f39f3d8c6a2282dafc3ef6245d9fe826ec109465572b3b160849ef0a8"
   },
   "app.js": {
-   "bytes": 28893,
-   "sha256": "730e1f48eac1a813c57c3d66177a851ebb047cb509230003b78238e0f55f9c7f"
+   "bytes": 28955,
+   "sha256": "b7b488252e8371d34b525db101b2e73c2bd6f4402a05ce3e5ed941ec267a344d"
   },
   "assets/clips/SELECTION_MANIFEST.json": {
    "bytes": 4239,
@@ -238,7 +238,7 @@
   },
   "index.html": {
    "bytes": 16187,
-   "sha256": "83d986043f1eb46cc9f0fb493cd027e0aed539086478e1d0a739d08abce31929"
+   "sha256": "1070edca1a4de48dc78c124b2dd9d587a5c830745e40dfa27baf26bfab522b23"
   },
   "style.css": {
    "bytes": 15286,

@@ -41,7 +41,7 @@ const divColor = (t) => lerpStops(divStops(), (t + 1) / 2);
 async function fetchBytes(url) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
   try {
-    const r = await fetch(url, { signal: ctl.signal });
+    const r = await fetch(url, { signal: ctl.signal, cache: "no-cache" });   // revalidate: data must match this code
     if (!r.ok) throw new Error(`HTTP ${r.status} for ${url.split("/").pop()}`);
     return new Uint8Array(await r.arrayBuffer());
   } finally { clearTimeout(timer); }
