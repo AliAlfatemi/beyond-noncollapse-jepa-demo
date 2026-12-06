@@ -8,7 +8,7 @@
   <title>Beyond Non-Collapse in Shared-Encoder JEPAs</title>
   <meta name="description" content="Companion page: scale symmetry in shared-encoder JEPAs, an audited record of anti-collapse criteria, and VICReg-Phys on The Well active_matter (validation data only).">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1116446305">
+  <link rel="stylesheet" href="style.css?v=edbdf56484">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
       </div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <h3 style="margin-bottom:6px">Precise statement (manuscript Theorem 1 and Corollary 1)</h3>
+      <h3 style="margin-bottom:6px">Precise statement (manuscript Theorems 1–2 and Corollary 1)</h3>
       <ul class="prose small" style="margin:0">
         <li><strong>Setting.</strong> The shared-encoder JEPA as implemented: no stop-gradient and no EMA target. The
           population objective is <span class="eq">L = c<sub>sim</sub> L<sub>pred</sub> + λ R</span> with
@@ -139,7 +139,9 @@
     <h2 id="vp-title">3 · VICReg-Phys: stabilization and physical information as complementary objectives</h2>
     <p class="section-lede">VICReg keeps the scale up. A small GELU head predicts a standardized, label-free
       38-dimensional descriptor of the <em>future</em> window from the context embedding. Its gradient on the encoder
-      is capped at a tenth of VICReg's. A control uses the same head with targets shuffled across trajectories. All
+      is capped at a tenth of VICReg's, so the component of the combined encoder gradient along VICReg's gradient is at least 90% of
+      that gradient's norm (⟨g<sub>base</sub>, g<sub>total</sub>⟩ ≥ 0.9‖g<sub>base</sub>‖², manuscript Proposition 4; this holds before
+      AdamW's preconditioning, not for the actual update). A control uses the same head with targets shuffled across trajectories. All
       three arms were trained together with five seeds on full data.</p>
     <div class="two" id="vp-charts"></div>
     <details class="data-table"><summary>Show per-seed values</summary><div id="vp-table"></div></details>
@@ -259,6 +261,6 @@
   <p id="version-line"></p>
 </footer>
 
-<script src="app.js?v=d035610097" type="module"></script>
+<script src="app.js?v=28bdecff4a" type="module"></script>
 </body>
 </html>

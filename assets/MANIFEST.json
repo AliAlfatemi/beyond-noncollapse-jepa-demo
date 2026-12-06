@@ -1,7 +1,20 @@
 {
  "release_mode": "public-static",
- "built_utc": "2026-12-05 22:56 UTC",
- "models": {},
+ "built_utc": "2026-12-06 00:50 UTC",
+ "models": {
+  "vicreg": {
+   "label": "VICReg",
+   "seed": 0,
+   "checkpoint": "ConvEncoder_9.pth",
+   "selection": "validation-selected (min linear MSE over epochs 6, 10, 20, 30)"
+  },
+  "vicreg_phys": {
+   "label": "VICReg-Phys V2",
+   "seed": 0,
+   "checkpoint": "ConvEncoder_5.pth",
+   "selection": "validation-selected (min linear MSE over epochs 6, 10, 20, 30)"
+  }
+ },
  "paper_results": "assets/results.json, generated from results/final/derived/*.csv of the research repository",
  "data_split_shipped": "validation only (12 clips and validation embedding maps); no test-split data or aggregates",
  "export_code": "scripts/export_demo.py --skip_onnx, slurm/fordham_demo_export_v2.sbatch, scripts/build_demo_assets.py",
@@ -18,11 +31,11 @@
   },
   "README.md": {
    "bytes": 3463,
-   "sha256": "ac4e1e4f39f3d8c6a2282dafc3ef6245d9fe826ec109465572b3b160849ef0a8"
+   "sha256": "3d070d79e80672e5398fdad8694a919698b23a78520cad697dd0e992037832b3"
   },
   "app.js": {
    "bytes": 29106,
-   "sha256": "d03561009788949856363fc1d40df4b617b587060b9ce7fca512c14da01edb8d"
+   "sha256": "28bdecff4ac21cb595676b7ca41a92d70ac64ee29bf7c1320de02e5567b776a3"
   },
   "assets/clips/SELECTION_MANIFEST.json": {
    "bytes": 4239,
@@ -77,8 +90,8 @@
    "sha256": "9814bf14e873f71caec2660e6004eb4e2c988aa5a594aefe03ae8c7b8ac91ff9"
   },
   "assets/clips/clips.json": {
-   "bytes": 7557,
-   "sha256": "722b97af3e3d4dc69107cbf1e928114162e8ba6fb97b51dfab1c911c0a8e1842"
+   "bytes": 8717,
+   "sha256": "e4a5de69aaa202c1f87224aabdebff7c515c1e6c2b327eb4f814caae5c970abd"
   },
   "assets/clips/frames.json": {
    "bytes": 707,
@@ -228,21 +241,33 @@
    "bytes": 12195,
    "sha256": "ea70fea3579418017d34ef1c7c4c66a7cb9405d15a4088129ea3888f05f96ed7"
   },
+  "assets/precomputed.json": {
+   "bytes": 5042,
+   "sha256": "98bf5f6c849dd37a912782dfad6fb627b5ccb3a36f71ce048b9795b67f9a611c"
+  },
   "assets/results.json": {
    "bytes": 13542,
-   "sha256": "2c3d4d1bf2b780dec27dba995e50592e3fac9d0fe958f26e9ab8b84ea2909b14"
+   "sha256": "b13ccf0d3fc62c198b21952782725fef3eb290c56a343982e71380ed4f699ca7"
+  },
+  "assets/vicreg/val_map.json": {
+   "bytes": 113041,
+   "sha256": "96890fde1bc83d481853aaa64b876ce8b96b1d10a664a976f149524e03e39ba2"
+  },
+  "assets/vicreg_phys/val_map.json": {
+   "bytes": 113473,
+   "sha256": "2167a507dd15e44beb25ad66e12c329aaf550b5784c904a0339db34eac381725"
   },
   "favicon.svg": {
    "bytes": 287,
    "sha256": "0a8859377c98334844e7c1952bebe9f72984cbd11ecdda5cf31849d0cd9c9062"
   },
   "index.html": {
-   "bytes": 19044,
-   "sha256": "e0966c325c93b950095d186769c6859a42e0ae05d836a9c303811d56c47c07c2"
+   "bytes": 19348,
+   "sha256": "081703c32d64b65171b27b6eb4572dd2761bb16b078458dcb12354dd476dc3d3"
   },
   "style.css": {
-   "bytes": 15286,
-   "sha256": "11164463057a419e31daaf3a04b929f9ff0e62a18ffa5b911665beb83482127d"
+   "bytes": 15347,
+   "sha256": "edbdf56484766fa896654e19ace3db66d06b1811307f9bce0fb65f65ce840cc5"
   }
  }
 }

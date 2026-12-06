@@ -140,7 +140,7 @@ function drawRecord() {
     <thead><tr><th>Method</th><th></th><th>Linear</th><th>kNN</th><th>Linear per seed (0–4)</th></tr></thead><tbody>
     ${F.map((m) => `<tr><td>${m.label}</td><td></td><td>${pm(m.linear)}</td><td>${pm(m.knn)}</td><td>${m.seeds_linear.map(f3).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
   const C = state.results.criteria;
-  $("#criteria-table").innerHTML = `<caption class="sr-only">Criteria as tests (manuscript Table 2)</caption>
+  $("#criteria-table").innerHTML = `<caption class="sr-only">Criteria as tests (manuscript Table 1)</caption>
     <thead><tr><th>Criterion</th><th>Tests</th><th class="wrap-cell">Constrains</th><th class="wrap-cell">Stage reached</th><th class="wrap-cell">Outcome</th></tr></thead><tbody>
     ${C.map((c) => `<tr class="${c.criterion === "VICReg-Phys V2" ? "hl" : ""}"><td>${c.criterion}</td><td>${c.tests}</td><td class="wrap-cell">${c.constrains}</td><td class="wrap-cell">${c.stage}</td><td class="wrap-cell">${c.outcome}</td></tr>`).join("")}</tbody>`;
 }
@@ -190,7 +190,7 @@ function buildClipGrid() {
     b.type = "button"; b.className = "clip"; b.dataset.idx = i; b.setAttribute("aria-pressed", i === state.clipIdx);
     const lab = labelsVisible(i) ? `α ${fmt(c.labels.alpha, 0)} · ζ ${fmt(c.labels.zeta, 0)}` : "";
     b.setAttribute("aria-label", `Clip ${i + 1}${lab ? `, ${lab}` : ""}`);
-    b.innerHTML = `<img src="assets/clips/thumb_${String(i).padStart(2, "0")}.png" alt="" loading="lazy"><span>Clip ${i + 1}${lab ? ` · ${lab}` : ""}</span>`;
+    b.innerHTML = `<img src="assets/clips/thumb_${String(i).padStart(2, "0")}.png" alt="" loading="lazy"><span>Clip ${i + 1}${lab ? `<br>${lab}` : ""}</span>`;
     b.addEventListener("click", () => selectClip(i));
     g.appendChild(b);
   });

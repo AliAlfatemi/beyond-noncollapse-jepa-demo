@@ -11,7 +11,7 @@ Nikoloz Khmaladze, who contributed equally.
 1. **Scale symmetry.** An interactive schematic of the exact reparametrization `T_c`. Along it the prediction loss
    scales by c², while auxiliary heads and angular terms do not change.
 2. **Audited record.** Five-seed full-data validation results for the anti-collapse criteria, with every seed shown,
-   and the outcome of every criterion at its locked stage (manuscript Table 2).
+   and the outcome of every criterion at its locked stage (manuscript Table 1).
 3. **VICReg-Phys.**
    - Per-seed results of the matched experiment: VICReg, VICReg-Phys V2 and the shuffled-target control.
    - The paired statistics.
