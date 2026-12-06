@@ -1,6 +1,6 @@
 {
  "release_mode": "public-static",
- "built_utc": "2026-12-06 01:46 UTC",
+ "built_utc": "2026-12-06 02:44 UTC",
  "models": {
   "vicreg": {
    "label": "VICReg",
@@ -262,8 +262,8 @@
    "sha256": "0a8859377c98334844e7c1952bebe9f72984cbd11ecdda5cf31849d0cd9c9062"
   },
   "index.html": {
-   "bytes": 19874,
-   "sha256": "b6888e7c8ca872632b3b5edfedb20f9a57b206532040b8d8c6b2034a5f5781f2"
+   "bytes": 19896,
+   "sha256": "7fde7c2dd05670495e236e9a69dd896d241186461cf302cbf8c4e20b5443d050"
   },
   "style.css": {
    "bytes": 15347,
