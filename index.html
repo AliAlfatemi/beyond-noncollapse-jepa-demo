@@ -34,8 +34,8 @@
 
   <div class="tldr" aria-label="Summary">
     <div class="callout"><strong>Theory</strong><p>For every <span class="eq">c</span> &gt; 0 the encoder can be rescaled
-      exactly by <span class="eq">c</span>. The prediction loss then scales by <span class="eq">c²</span>, while auxiliary
-      heads and angular terms do not change. With such a scale-invariant regularizer, independent Gaussian target noise
+      exactly by <span class="eq">c</span>. The prediction loss then scales by <span class="eq">c²</span>, while the output of
+      an auxiliary head does not change (its parameters do). With a regularizer invariant under this rescaling, independent Gaussian target noise
       and no parameter decay, every stationary point of the population objective has a constant encoder.</p></div>
     <div class="callout"><strong>Record</strong><p>Five criteria we proposed (PSBL, PGRF, NPMR, CIG, PDR) each failed a
       gate that was locked before it was scored. On full data, VICReg had the lowest error on both probes among the
@@ -51,7 +51,7 @@
     <p class="section-lede">In a shared-encoder JEPA one encoder <span class="eq">f</span> embeds both the context and
       the future, and the predictor <span class="eq">g</span> maps one embedding to the other. For the convolutional JEPA
       used here we construct a reparametrization <span class="eq">T<sub>c</sub></span> with
-      <span class="eq">f′ = c f</span> and <span class="eq">g′∘f′ = c g∘f</span>, with auxiliary heads unchanged. It holds
+      <span class="eq">f′ = c f</span> and <span class="eq">g′∘f′ = c g∘f</span>, and the output of an auxiliary head unchanged. It holds
       exactly in real arithmetic for every c &gt; 0. A double-precision test on the real architecture reproduces it to about
       10⁻¹⁵. Collapse corresponds to the limit c → 0: along the orbit the infimum of the objective is approached but not
       attained.</p>
@@ -72,8 +72,9 @@
         <div class="bars" id="sym-bars"></div>
         <p class="small prose" style="margin-top:14px">The <strong>prediction loss</strong> falls as
           <span class="eq">c²</span>, so on its own it pulls every representation towards zero. A
-          <strong>scale-invariant</strong> term, such as an auxiliary regression head or an angular band, has the same
-          value at every <span class="eq">c</span> &gt; 0 and cannot push back. A <strong>variance hinge</strong> like
+          <strong>scale-invariant</strong> term, such as an auxiliary regression head, has the same value at every
+          <span class="eq">c</span> &gt; 0 and cannot push back (the implemented angular band of PSBL is invariant only while
+          code norms exceed its 10⁻⁶ clamp). A <strong>variance hinge</strong> like
           VICReg's grows as the scale shrinks, but it is soft near zero.</p>
         <p class="schematic">Bar lengths come from the functional forms (c², constant, and the implemented hinge relu(1 − √(c²v + 10⁻⁴)) with an
           illustrative v = 2.25). They are not measured losses.</p>
@@ -86,7 +87,7 @@
           population objective is <span class="eq">L = c<sub>sim</sub> L<sub>pred</sub> + λ R</span> with
           <span class="eq">c<sub>sim</sub></span> &gt; 0, finite second moments and <strong>no parameter decay</strong>.</li>
         <li><strong>Exact symmetry, c &gt; 0.</strong> <span class="eq">f′ = c f</span>, <span class="eq">g′∘f′ = c g∘f</span>
-          and auxiliary heads unchanged, so <span class="eq">L<sub>pred</sub>(T<sub>c</sub>θ) = c² L<sub>pred</sub>(θ)</span>
+          and the head's composed output unchanged, so <span class="eq">L<sub>pred</sub>(T<sub>c</sub>θ) = c² L<sub>pred</sub>(θ)</span>
           for every input and noise distribution.</li>
         <li><strong>Invariant regularizer</strong> <span class="eq">R(T<sub>c</sub>θ) = R(θ)</span>, for example an auxiliary
           loss. (a) Every stationary point has <span class="eq">L<sub>pred</sub></span> = 0. (b) The infimum over
@@ -94,24 +95,25 @@
           it is approached only as <strong>c → 0</strong> and is <strong>not attained</strong> on the orbit. c = 0 is a
           limit, not a member of the symmetry.</li>
         <li><strong>Independent target noise.</strong> (c) If the target noise is Gaussian with non-degenerate covariance
-          and independent of the inputs and the context noise, and <span class="eq">f</span> is continuous, then every
-          stationary point in (a) has a <strong>constant encoder</strong>.</li>
+          and independent of the inputs and the context noise, and <span class="eq">f</span> is continuous, then the prediction loss of each fixed non-constant encoder is
+          positive (not uniformly over encoders), and every stationary point in (a) has a <strong>constant encoder</strong>.</li>
         <li><strong>Regularizers that do not increase under shrinking</strong> <span class="eq">R(T<sub>c</sub>θ) ≤ R(θ)</span>
           for c ∈ (0, 1). Under the assumptions of (c), with λ ≥ 0, no non-constant encoder is a local minimizer. This
           covers the implemented stabilized spectral cap.</li>
-        <li><strong>Scope.</strong> These are statements about the population objective. They say nothing about the
-          mini-batch AdamW training run, which used decoupled weight decay 0.05, and they do not describe stop-gradient or
+        <li><strong>Scope.</strong> These are statements about stationary points and local minima of the population
+          objective. They establish nothing about gradient flow or the mini-batch AdamW training run, which used decoupled weight decay 0.05, and they do not describe stop-gradient or
           EMA variants such as I-JEPA or V-JEPA.</li>
       </ul>
     </div>
     <div class="callouts">
       <div class="callout"><h3>Four separate properties</h3><p>Non-collapse, predictive sufficiency, probe-level
-        usefulness and physical identifiability are different. Standardized frozen probes are invariant, in the
-        population, to the transformations that change collapse statistics.</p></div>
-      <div class="callout"><h3>When prediction identifies physics</h3><p>When the predictive law is itself an
-        admissible statistic, every admissible predictively sufficient statistic determines the generating parameters
-        if and only if they are a function of that law (up to null sets). The “if” direction needs no admissibility
-        condition.</p></div>
+        usefulness and physical identifiability are different. The optimal affine risk is unchanged by any
+        invertible affine map of the code, and such maps can set the scale and participation ratio to almost any value;
+        standardized kNN is invariant only to signed permutations with positive rescaling.</p></div>
+      <div class="callout"><h3>When prediction identifies physics</h3><p>If the generating parameters are a measurable
+        function of the predictive law, every admissible predictively sufficient statistic recovers them exactly. The
+        converse holds when that law (or a Borel-isomorphic copy) is itself admissible. This is a statement about the
+        whole class of sufficient statistics, not about one particular code.</p></div>
       <div class="callout"><h3>Stabilizers matter</h3><p>The implemented terms differ from their ideal forms. A
         stabilized spectral cap does not increase under shrinking, variance hinges are soft near zero scale, and a
         norm floor does not bound the variance.</p></div>
@@ -137,7 +139,7 @@
   <!-- ===================================================== 3 VICREG-PHYS -->
   <section id="vicregphys" aria-labelledby="vp-title">
     <h2 id="vp-title">3 · VICReg-Phys: stabilization and physical information as complementary objectives</h2>
-    <p class="section-lede">VICReg keeps the scale up. A small GELU head predicts a standardized, label-free
+    <p class="section-lede">VICReg provides a geometric stabilization term. A small GELU head predicts a standardized, label-free
       38-dimensional descriptor of the <em>future</em> window from the context embedding. Its gradient on the encoder
       is capped at a tenth of VICReg's, so the component of the combined encoder gradient along VICReg's gradient is at least 90% of
       that gradient's norm (⟨g<sub>base</sub>, g<sub>total</sub>⟩ ≥ 0.9‖g<sub>base</sub>‖², manuscript Proposition 4; this holds before
@@ -261,6 +263,6 @@
   <p id="version-line"></p>
 </footer>
 
-<script src="app.js?v=28bdecff4a" type="module"></script>
+<script src="app.js?v=16af61cc64" type="module"></script>
 </body>
 </html>

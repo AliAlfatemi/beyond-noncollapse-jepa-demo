@@ -1,6 +1,6 @@
 {
  "release_mode": "public-static",
- "built_utc": "2026-12-06 00:50 UTC",
+ "built_utc": "2026-12-06 01:46 UTC",
  "models": {
   "vicreg": {
    "label": "VICReg",
@@ -30,12 +30,12 @@
    "sha256": "bd5ec9432862d06ef9e7b9dc9692a7184d541d194760f7f8f6bbefd5f3242ee5"
   },
   "README.md": {
-   "bytes": 3463,
-   "sha256": "3d070d79e80672e5398fdad8694a919698b23a78520cad697dd0e992037832b3"
+   "bytes": 3472,
+   "sha256": "98d7ec906ac795bc24e7ff01c6470c7f67d7256d6d089a75258bc56be7c1da59"
   },
   "app.js": {
-   "bytes": 29106,
-   "sha256": "28bdecff4ac21cb595676b7ca41a92d70ac64ee29bf7c1320de02e5567b776a3"
+   "bytes": 29115,
+   "sha256": "16af61cc64f0b55c46333bac74631a004af8c862f921ad96b554da7f3c638669"
   },
   "assets/clips/SELECTION_MANIFEST.json": {
    "bytes": 4239,
@@ -246,8 +246,8 @@
    "sha256": "98bf5f6c849dd37a912782dfad6fb627b5ccb3a36f71ce048b9795b67f9a611c"
   },
   "assets/results.json": {
-   "bytes": 13542,
-   "sha256": "b13ccf0d3fc62c198b21952782725fef3eb290c56a343982e71380ed4f699ca7"
+   "bytes": 13551,
+   "sha256": "597af954db6ecea578a22663a12ada7141f576b1007577696f20ee857891d386"
   },
   "assets/vicreg/val_map.json": {
    "bytes": 113041,
@@ -262,8 +262,8 @@
    "sha256": "0a8859377c98334844e7c1952bebe9f72984cbd11ecdda5cf31849d0cd9c9062"
   },
   "index.html": {
-   "bytes": 19348,
-   "sha256": "081703c32d64b65171b27b6eb4572dd2761bb16b078458dcb12354dd476dc3d3"
+   "bytes": 19874,
+   "sha256": "b6888e7c8ca872632b3b5edfedb20f9a57b206532040b8d8c6b2034a5f5781f2"
   },
   "style.css": {
    "bytes": 15347,

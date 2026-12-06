@@ -140,7 +140,7 @@ function drawRecord() {
     <thead><tr><th>Method</th><th></th><th>Linear</th><th>kNN</th><th>Linear per seed (0–4)</th></tr></thead><tbody>
     ${F.map((m) => `<tr><td>${m.label}</td><td></td><td>${pm(m.linear)}</td><td>${pm(m.knn)}</td><td>${m.seeds_linear.map(f3).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
   const C = state.results.criteria;
-  $("#criteria-table").innerHTML = `<caption class="sr-only">Criteria as tests (manuscript Table 1)</caption>
+  $("#criteria-table").innerHTML = `<caption class="sr-only">Criteria as tests (manuscript appendix Table 8)</caption>
     <thead><tr><th>Criterion</th><th>Tests</th><th class="wrap-cell">Constrains</th><th class="wrap-cell">Stage reached</th><th class="wrap-cell">Outcome</th></tr></thead><tbody>
     ${C.map((c) => `<tr class="${c.criterion === "VICReg-Phys V2" ? "hl" : ""}"><td>${c.criterion}</td><td>${c.tests}</td><td class="wrap-cell">${c.constrains}</td><td class="wrap-cell">${c.stage}</td><td class="wrap-cell">${c.outcome}</td></tr>`).join("")}</tbody>`;
 }
